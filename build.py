@@ -169,15 +169,16 @@ def nice(mx, n=4):
 
 
 def r_toc(s, i):
+    """Compact contents card, modeled on the grok/canvas TableOfContents component (items of label + id)."""
     items = []
-    for k, (idx, sec, sid) in enumerate(ALL):
+    for idx, sec, sid in ALL:
         if sec.get("type") in ("toc", "intro") or sec.get("toc") is False or not (sec.get("title") or sec.get("eyebrow")):
             continue
         label = sec.get("toc_label") or sec.get("title") or sec.get("eyebrow")
-        sub = sec.get("eyebrow", "") if sec.get("title") else ""
-        items.append('<a href="#%s"><span>%s</span><b>%s</b><i>%s</i></a>' % (e(sid), e(sec.get("number", "%02d" % idx)), inline(label), e(sub)))
-    cols = max(1, min(int(s.get("columns", 3)), 4))
-    return eyebrow(s, i) + "<h2>%s</h2>" % inline(s.get("title", "Contents")) + '<nav class="toc brk on" style="--cols:%d">%s</nav>' % (cols, "".join(items))
+        items.append('<li><a href="#%s"><span>%s</span>%s</a></li>' % (e(sid), e(sec.get("number", "%02d" % idx)), inline(label)))
+    cols = max(1, min(int(s.get("columns", 2 if len(items) > 8 else 1)), 3))
+    return '<nav class="toc" aria-label="%s" style="--cols:%d"><div class="toc-h">%s</div><ol>%s</ol></nav>' % (
+        e(s.get("title", "Contents")), cols, e(s.get("title", "Contents")), "".join(items))
 
 
 def r_metrics(s, i):
@@ -558,7 +559,7 @@ def main():
         ALL.append((idx, s, sid))
     for idx, s in enumerate(sections):
         t, sid = s["type"], ids[idx]
-        cls = ' class="compact"' if s.get("compact") else ""
+        cls = ' class="compact tocs"' if t == "toc" else (' class="compact"' if s.get("compact") else "")
         parts.append('<section id="%s"%s><div class="wrap"><i class="cx"></i>%s</div></section>' % (e(sid), cls, RENDER[t](s, idx)))
     nav = site.get("nav")
     if nav is None:
