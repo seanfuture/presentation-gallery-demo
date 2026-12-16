@@ -1,0 +1,225 @@
+{
+  "site": {
+    "title": "Example design review",
+    "brand": "Team · Design review",
+    "description": "Example gallery built from presentation-gallery-template.",
+    "theme": {
+      "mode": "light",
+      "accent": "#1f4fff"
+    },
+    "footer": {
+      "left": "Draft for discussion. Not indexed by search engines.",
+      "right": "Edit content.json to change everything on this page."
+    }
+  },
+  "sections": [
+    {
+      "type": "intro",
+      "id": "intro",
+      "eyebrow": "Design review · Example",
+      "title": "Four directions for the new homepage",
+      "text": "Each option below links to its own page. Name what you like by number, such as **the hero from 02 and the pricing from 04**.",
+      "notes": [
+        {
+          "title": "How to use",
+          "text": "Edit `content.json`, drop images in `assets/`, push. The site rebuilds on its own."
+        },
+        {
+          "title": "Content",
+          "text": "Every block on this page comes from one JSON file."
+        },
+        {
+          "title": "Private by default",
+          "text": "Pages carry noindex and robots.txt blocks crawlers, but anyone with the link can open it."
+        }
+      ]
+    },
+    {
+      "type": "highlights",
+      "id": "start",
+      "eyebrow": "Start here",
+      "nav": "Start here",
+      "title": "Two worth discussing first",
+      "items": [
+        {
+          "ref": "01",
+          "title": "Option A",
+          "text": "The safest base: thin rules, line-art graphics, blue accent.",
+          "href": "#item-01"
+        },
+        {
+          "ref": "03",
+          "title": "Option C",
+          "text": "Dark and premium. Tests a moodier brand.",
+          "href": "#item-03"
+        }
+      ]
+    },
+    {
+      "type": "matrix",
+      "id": "compare",
+      "eyebrow": "Comparison",
+      "nav": "Comparison",
+      "title": "Which elements each option uses",
+      "text": "Text cells show a value; true shows a dot, false shows a dash.",
+      "item_label": "Option",
+      "columns": [
+        "Mode",
+        "Hero",
+        "Ruled lines",
+        "Isometric art",
+        "Pricing table"
+      ],
+      "rows": [
+        {
+          "number": "01",
+          "item": "Option A",
+          "href": "#item-01",
+          "values": [
+            "Light",
+            "Question headline",
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "number": "02",
+          "item": "Option B",
+          "href": "#item-02",
+          "values": [
+            "Light",
+            "Full-bleed scene",
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "number": "03",
+          "item": "Option C",
+          "href": "#item-03",
+          "values": [
+            "Dark",
+            "Centered product UI",
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "number": "04",
+          "item": "Option D",
+          "href": "#item-04",
+          "values": [
+            "Light",
+            "Split",
+            false,
+            true,
+            false
+          ]
+        }
+      ]
+    },
+    {
+      "type": "cards",
+      "id": "options",
+      "eyebrow": "All options",
+      "nav": "All options",
+      "title": "The four options",
+      "columns": 2,
+      "ratio": "16/10",
+      "cta": "Open",
+      "items": [
+        {
+          "number": "01",
+          "name": "Option A",
+          "note": "Closest to the reference site. Hairline rails and a line-art stack.",
+          "image": "assets/example/option-a.svg",
+          "href": "assets/example/option-a.svg",
+          "accent": "#1f4fff",
+          "tags": [
+            "Light",
+            "Rails",
+            "Line art"
+          ],
+          "links": [
+            {
+              "label": "Live demo",
+              "href": "assets/example/live-demo.html"
+            }
+          ]
+        },
+        {
+          "number": "02",
+          "name": "Option B",
+          "note": "Bold black rules with one orange signal color.",
+          "image": "assets/example/option-b.svg",
+          "href": "assets/example/option-b.svg",
+          "accent": "#ff4f12",
+          "tags": [
+            "Light",
+            "Heavy rules",
+            "Blocks"
+          ]
+        },
+        {
+          "number": "03",
+          "name": "Option C",
+          "note": "Dark, premium, product UI as the hero.",
+          "image": "assets/example/option-c.svg",
+          "href": "assets/example/option-c.svg",
+          "accent": "#0b0d12",
+          "tags": [
+            "Dark",
+            "Glass"
+          ],
+          "links": [
+            {
+              "label": "Mobile view",
+              "href": "assets/example/option-c.svg"
+            }
+          ]
+        },
+        {
+          "number": "04",
+          "name": "Option D",
+          "note": "Tells the product story with a flow graphic.",
+          "image": "assets/example/option-d.svg",
+          "href": "assets/example/option-d.svg",
+          "accent": "#00a35c",
+          "tags": [
+            "Light",
+            "Flow"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "embed",
+      "id": "live",
+      "eyebrow": "Live HTML",
+      "nav": "Live",
+      "title": "An embedded live page",
+      "text": "Point src at any HTML file in assets/ or any public URL that allows embedding.",
+      "src": "assets/example/live-demo.html",
+      "height": 420,
+      "caption": "assets/example/live-demo.html"
+    },
+    {
+      "type": "text",
+      "id": "next",
+      "eyebrow": "Next steps",
+      "nav": false,
+      "title": "What happens next",
+      "paragraphs": [
+        "Reply in the thread with the numbers you like. We will combine them into one direction for the next round."
+      ],
+      "bullets": [
+        "Pick a hero",
+        "Pick a line style",
+        "Flag anything that feels off-brand"
+      ]
+    }
+  ]
+}
