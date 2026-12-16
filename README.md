@@ -2,6 +2,7 @@
 
 A tiny static-site template for presentations and design reviews: thin full-width ruled lines, bracketed corners, mostly black and white, Inter Tight and JetBrains Mono. Use it instead of Cursor canvases, so anyone with the link can open the result without signing in.
 
+- Replaces Cursor canvases: contents card, KPI cards, sortable tables, charts, timelines, diagrams, callouts, checklists, code, media and more (see the reference below).
 - Everything on the page comes from **one file**: `content.json`.
 - Images, clips and live HTML go in `assets/`.
 - `build.py` (Python 3 standard library only, no installs) writes the static site to `site/`.
@@ -36,28 +37,72 @@ python3 -m http.server 8000 -d site
     "title": "Browser tab title",
     "brand": "Text in the top-left of the header",
     "description": "Optional",
+    "toc": true,                       // add an automatic Contents card after the intro
+    "toc_title": "Contents",
     "theme": { "mode": "light", "accent": "#1f4fff" },   // mode: "light" or "dark"; accent: any hex color
-    "nav": [ { "label": "Comparison", "href": "#compare" } ], // optional; omitted = built from section ids
+    "nav": [ { "label": "Table", "href": "#vendors" } ],  // optional; omitted = built from section ids (max 5)
     "footer": { "left": "…", "right": "…" }
   },
   "sections": [ /* any of the blocks below, in any order, as many as you like */ ]
 }
 ```
 
-Every section accepts `id` (anchor), `eyebrow` (small mono label), `number` (overrides the auto "/ 01" counter), `title`, `text`, and `nav` (header label, or `false` to hide it from the header). Text fields allow `**bold**`, backtick code and `[label](url)`; everything else is escaped.
+Every section accepts: `id` (anchor, used by links and the TOC), `eyebrow` (small mono label), `number` (overrides the auto "/ 01" counter), `title`, `text` (intro line), `nav` (header label, or `false`), `toc` (`false` keeps it out of the Contents card), `toc_label`, and `compact` (`true` = less padding). Text fields allow `**bold**`, backtick code and `[label](url)`; everything else is escaped. Cells and items also accept a `tone` of `success`, `warning`, `danger`, `info` or `accent`.
 
-| type | what it shows | fields |
+**All section types:** `intro` · `toc` · `highlights` · `metrics` · `callout` · `table` · `chart` · `matrix` · `cards` · `properties` · `rows` · `timeline` · `diagram` · `steps` · `list` · `proscons` · `code` · `media` · `embed` · `accordion` · `links` · `grid` · `text`
+
+A short example of each (the demo site shows them all, rendered; see `content.json` for full versions):
+
+| type | what it shows | minimal example |
 |---|---|---|
-| `intro` | big title, lede and up to 4 note columns | `title`, `text`, `notes: [{title, text}]` |
-| `highlights` | "start here" row of up to 5 picks | `items: [{ref, title, text, href}]` |
-| `cards` | grid of image cards | `columns` (1–4), `ratio` ("16/10"), `cta`, `items: [{number, name, note, image, href, accent, tags: [], links: [{label, href}], cta, id}]` |
-| `matrix` | items × features comparison table | `item_label`, `columns: []`, `rows: [{number, item, href, values: []}]` (`true` = ●, `false`/empty = —) |
-| `text` | notes or prose | `paragraphs: []`, `bullets: []`, `html` (raw HTML you trust) |
-| `embed` | live HTML in an iframe | `src` (a file in `assets/` or a URL that allows embedding), `height`, `caption` |
+| `intro` | big title, lede, up to 4 note columns | `{"type":"intro","title":"Review","text":"Pick **two**.","notes":[{"title":"How","text":"Reply by number"}]}` |
+| `toc` | Contents card built from section titles. Easiest: `"toc": true` in `site`. Or place it yourself | `{"type":"toc","title":"Contents","columns":3}` |
+| `highlights` | "start here" row, up to 5 picks | `{"type":"highlights","items":[{"ref":"01","title":"Option A","text":"Safest","href":"#item-01"}]}` |
+| `metrics` | KPI cards | `{"type":"metrics","items":[{"label":"Margin","value":"28.8%","detail":"Half rack","tone":"success"}]}` |
+| `callout` | boxed note | `{"type":"callout","tone":"warning","lead":"Heads up:","text":"Prices rose in June."}` |
+| `table` | sortable table. `filter` adds a search box; `filters` adds a dropdown per named column; `emphasis` lists bold row indexes. Cells: text, number, `true`/`false`, or `{text, href, tone, sort}` | `{"type":"table","filter":true,"filters":["Region"],"columns":["Vendor","Region",{"label":"Price","align":"end"}],"rows":[["Acme","EU","$429"]]}` |
+| `chart` | SVG/CSS chart, no libraries. `kind`: `bar`, `column`, `line`, `area`, `donut` | `{"type":"chart","kind":"bar","data":[{"label":"A","value":38,"display":"$38"}],"emphasis":0}` and for line/area/column with series: `{"type":"chart","kind":"line","x":["Jan","Feb"],"series":[{"name":"A","values":[1,2]}]}`. Also `prefix`, `suffix`, `decimals`, `center` (donut) |
+| `matrix` | items × features grid, `true` = ●, `false` = — | `{"type":"matrix","columns":["Dark mode"],"rows":[{"number":"01","item":"A","values":[true]}]}` |
+| `cards` | image cards with tags and links | `{"type":"cards","columns":2,"items":[{"number":"01","name":"A","note":"…","image":"assets/a.png","href":"assets/a.png","tags":["Light"],"links":[{"label":"Clip","href":"assets/a.mp4"}]}]}` |
+| `properties` | label/value list (value can be a status pill with `tone`) | `{"type":"properties","columns":2,"items":[{"label":"Owner","value":"Design"},{"label":"Status","value":"Ready","tone":"success"}]}` |
+| `rows` | list rows with a status pill | `{"type":"rows","items":[{"title":"Legal copy","meta":"Dec 19","status":{"label":"Blocked","tone":"danger"}}]}` |
+| `timeline` | Gantt bars; no `end` = milestone; `today` draws a marker | `{"type":"timeline","today":"2026-12-16","items":[{"label":"Build","start":"2026-12-22","end":"2027-01-23"}]}` |
+| `diagram` | flow diagram from `nodes` and `edges`; `direction` horizontal/vertical; node `kind`: default, terminal, decision, person, accent | `{"type":"diagram","nodes":[{"id":"a","label":"Edit"},{"id":"b","label":"Push"}],"edges":[{"from":"a","to":"b","label":"git"}]}` (omit `edges` to chain nodes in order) |
+| `steps` | numbered steps | `{"type":"steps","items":[{"title":"Edit","detail":"Change content.json"}]}` |
+| `list` | `style`: `bullet`, `number`, `check` (clickable boxes) | `{"type":"list","style":"check","items":[{"text":"Review","done":true},"Ship"]}` |
+| `proscons` | two columns | `{"type":"proscons","pros":["Fast"],"cons":["New tooling"]}` |
+| `code` | code block with Copy button | `{"type":"code","filename":"run.sh","code":"python3 build.py"}` |
+| `media` | image, video or gallery (`items`, `columns`, `ratio`) | `{"type":"media","columns":2,"items":[{"src":"assets/a.png","caption":"A"},{"src":"assets/clip.mp4"}]}` |
+| `embed` | live HTML in an iframe | `{"type":"embed","src":"assets/demo.html","height":500}` |
+| `accordion` | FAQ, click to open | `{"type":"accordion","items":[{"q":"Why?","a":"Because.","open":true}]}` |
+| `links` | link cards, or `"style":"list"` for numbered sources | `{"type":"links","items":[{"title":"Brief","site":"Notion","date":"Dec 4","href":"https://…"}]}` |
+| `grid` | puts other sections side by side (`columns` 1–4) | `{"type":"grid","columns":2,"sections":[{"type":"chart","kind":"bar","data":[…]},{"type":"properties","items":[…]}]}` |
+| `text` | prose, bullets, optional raw `html` | `{"type":"text","paragraphs":["…"],"bullets":["…"]}` |
 
 Card ids default to `item-<number>`, so `"href": "#item-03"` jumps to card 03.
 
 Keep each file under 95 MB (GitHub rejects files over 100 MB); `build.py` warns you. Prefer WebP/PNG screenshots and short MP4 clips.
+
+### Moving from a Cursor canvas
+
+| Canvas component | Section type here |
+|---|---|
+| `TableOfContents` | `site.toc: true` or `toc` |
+| `Page` title/summary, `Text` | `intro`, `text` |
+| `Metrics` | `metrics` |
+| `Callout` | `callout` |
+| `Table` (with `Select` filters) | `table` with `filter` / `filters` |
+| `Bars` | `chart` kind `bar` (also column, line, area, donut) |
+| `Properties`, `Rows`, `Status` | `properties`, `rows`, pills via `tone` |
+| `Steps`, `NumberedList`, `BulletList`, `Checklist` | `steps`, `list` |
+| `Diagram`, mermaid text | `diagram` |
+| `CodeBlock` | `code` |
+| `ProsCons` | `proscons` |
+| `LinkCards` / sources | `links` |
+| `Image`, `Video` | `media` |
+| `Grid` | `grid` |
+
+Not supported: live calculators (`Toggle`, `Segmented` driving formulas). Make the numbers static, or put a small HTML page in `assets/` and use `embed`.
 
 ## For Grok Bots: end-to-end with gh
 

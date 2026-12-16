@@ -3,12 +3,36 @@
     "title": "Example design review",
     "brand": "Team · Design review",
     "description": "Example gallery built from presentation-gallery-template.",
+    "toc": true,
+    "toc_title": "Contents",
     "theme": {
       "mode": "light",
       "accent": "#1f4fff"
     },
+    "nav": [
+      {
+        "label": "Contents",
+        "href": "#toc"
+      },
+      {
+        "label": "Numbers",
+        "href": "#numbers"
+      },
+      {
+        "label": "Charts",
+        "href": "#charts"
+      },
+      {
+        "label": "Options",
+        "href": "#options"
+      },
+      {
+        "label": "FAQ",
+        "href": "#faq"
+      }
+    ],
     "footer": {
-      "left": "Draft for discussion. Not indexed by search engines.",
+      "left": "Draft for discussion. Not indexed by search engines. All figures on this page are example data.",
       "right": "Edit content.json to change everything on this page."
     }
   },
@@ -18,7 +42,7 @@
       "id": "intro",
       "eyebrow": "Design review · Example",
       "title": "Four directions for the new homepage",
-      "text": "Each option below links to its own page. Name what you like by number, such as **the hero from 02 and the pricing from 04**.",
+      "text": "Each option below links to its own page. Name what you like by number, such as **the hero from 02 and the pricing from 04**. This demo shows every section type the template supports.",
       "notes": [
         {
           "title": "How to use",
@@ -33,6 +57,16 @@
           "text": "Pages carry noindex and robots.txt blocks crawlers, but anyone with the link can open it."
         }
       ]
+    },
+    {
+      "type": "callout",
+      "id": "about",
+      "tone": "info",
+      "lead": "About the numbers:",
+      "compact": true,
+      "eyebrow": "Note",
+      "toc": false,
+      "text": "Every figure, date and vendor on this page is **example data** invented for the demo. Swap in your own."
     },
     {
       "type": "highlights",
@@ -52,6 +86,363 @@
           "title": "Option C",
           "text": "Dark and premium. Tests a moodier brand.",
           "href": "#item-03"
+        }
+      ]
+    },
+    {
+      "type": "metrics",
+      "id": "numbers",
+      "eyebrow": "Key numbers",
+      "title": "Headline numbers",
+      "text": "Example data: four KPI cards. Tone colors a value.",
+      "items": [
+        {
+          "label": "Options reviewed",
+          "value": "4",
+          "detail": "Two light, one dark, one mixed"
+        },
+        {
+          "label": "Page weight",
+          "value": "212 KB",
+          "detail": "Down from 1.4 MB on the current site",
+          "tone": "success"
+        },
+        {
+          "label": "Open questions",
+          "value": "6",
+          "detail": "Three need a decision this week",
+          "tone": "warning"
+        },
+        {
+          "label": "Est. build time",
+          "value": "3 wk",
+          "detail": "For the chosen direction"
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "id": "callouts",
+      "eyebrow": "Callouts",
+      "title": "Callouts and alerts",
+      "text": "Four tones: info, success, warning and danger. Use `lead` for the bold opening phrase.",
+      "tone": "success",
+      "lead": "Success:",
+      "toc": true
+    },
+    {
+      "type": "table",
+      "id": "vendors",
+      "eyebrow": "Data table",
+      "nav": "Table",
+      "title": "Sortable and filterable table",
+      "text": "Example data. Click a column header to sort. Type to filter rows. Use the dropdown to filter by region. Cells can be links, pills or plain text.",
+      "columns": [
+        "Vendor",
+        "Region",
+        {
+          "label": "Monthly price",
+          "align": "end"
+        },
+        {
+          "label": "Uptime",
+          "align": "end"
+        },
+        "Status",
+        "Notes"
+      ],
+      "align": [
+        "start",
+        "start",
+        "end",
+        "end",
+        "start",
+        "start"
+      ],
+      "filter": true,
+      "filters": [
+        "Region"
+      ],
+      "emphasis": [],
+      "rows": [
+        [
+          {
+            "text": "Northwind Hosting",
+            "href": "https://example.com/northwind"
+          },
+          "US East",
+          "$429",
+          "99.99%",
+          {
+            "text": "Recommended",
+            "tone": "success"
+          },
+          "Setup fee waived"
+        ],
+        [
+          "Contoso Rack",
+          "US East",
+          "$499",
+          "99.95%",
+          {
+            "text": "Shortlist",
+            "tone": "info"
+          },
+          "3-year term"
+        ],
+        [
+          "Fabrikam Colo",
+          "US West",
+          "$454",
+          "99.90%",
+          {
+            "text": "Shortlist",
+            "tone": "info"
+          },
+          "1-year term"
+        ],
+        [
+          "Globex Data",
+          "EU",
+          "$610",
+          "99.99%",
+          {
+            "text": "Check power",
+            "tone": "warning"
+          },
+          "Voltage not stated"
+        ],
+        [
+          "Initech Cloud",
+          "EU",
+          "$388",
+          "99.50%",
+          {
+            "text": "Rejected",
+            "tone": "danger"
+          },
+          "Uptime below target"
+        ],
+        [
+          "Umbrella Racks",
+          "US West",
+          "$1,009",
+          "99.99%",
+          {
+            "text": "Too large",
+            "tone": "warning"
+          },
+          "Full rack only"
+        ]
+      ],
+      "caption": "Numeric columns sort as numbers; the $ and % signs are ignored."
+    },
+    {
+      "type": "grid",
+      "id": "charts",
+      "eyebrow": "Charts",
+      "nav": "Charts",
+      "title": "Bar and donut charts",
+      "text": "Example data. Charts are drawn at build time as plain SVG or CSS. No libraries.",
+      "columns": 2,
+      "sections": [
+        {
+          "type": "chart",
+          "kind": "bar",
+          "title": "Average monthly savings",
+          "data": [
+            {
+              "label": "Option A",
+              "value": 38,
+              "display": "$38"
+            },
+            {
+              "label": "Option B",
+              "value": 24,
+              "display": "$24"
+            },
+            {
+              "label": "Option C",
+              "value": 51,
+              "display": "$51"
+            },
+            {
+              "label": "Option D",
+              "value": -6,
+              "display": "-$6"
+            }
+          ],
+          "emphasis": 2,
+          "caption": "kind: bar. emphasis highlights one row."
+        },
+        {
+          "type": "chart",
+          "kind": "donut",
+          "title": "Where the budget goes",
+          "data": [
+            {
+              "label": "Design",
+              "value": 42000
+            },
+            {
+              "label": "Engineering",
+              "value": 88000
+            },
+            {
+              "label": "Content",
+              "value": 18000
+            },
+            {
+              "label": "Hosting",
+              "value": 9000
+            }
+          ],
+          "prefix": "$",
+          "center": "$157k",
+          "caption": "kind: donut (pie)."
+        }
+      ]
+    },
+    {
+      "type": "grid",
+      "id": "charts2",
+      "eyebrow": "Charts",
+      "title": "Column, line and area charts",
+      "text": "Example data.",
+      "columns": 2,
+      "sections": [
+        {
+          "type": "chart",
+          "kind": "column",
+          "title": "Signups per week",
+          "data": [
+            {
+              "label": "W1",
+              "value": 120
+            },
+            {
+              "label": "W2",
+              "value": 180
+            },
+            {
+              "label": "W3",
+              "value": 150
+            },
+            {
+              "label": "W4",
+              "value": 260
+            },
+            {
+              "label": "W5",
+              "value": 310
+            },
+            {
+              "label": "W6",
+              "value": 280
+            }
+          ],
+          "emphasis": 4,
+          "caption": "kind: column."
+        },
+        {
+          "type": "chart",
+          "kind": "line",
+          "title": "Page speed score by option",
+          "x": [
+            "Jan",
+            "Feb",
+            "Mar",
+            "Apr",
+            "May",
+            "Jun"
+          ],
+          "series": [
+            {
+              "name": "Option A",
+              "values": [
+                62,
+                68,
+                74,
+                81,
+                84,
+                90
+              ]
+            },
+            {
+              "name": "Option C",
+              "values": [
+                55,
+                59,
+                70,
+                72,
+                79,
+                86
+              ]
+            }
+          ],
+          "caption": "kind: line, two series."
+        },
+        {
+          "type": "chart",
+          "kind": "area",
+          "title": "Cumulative page views (thousands)",
+          "x": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri",
+            "Sat",
+            "Sun"
+          ],
+          "series": [
+            {
+              "name": "Views",
+              "values": [
+                12,
+                31,
+                55,
+                70,
+                98,
+                112,
+                130
+              ]
+            }
+          ],
+          "suffix": "k",
+          "caption": "kind: area."
+        },
+        {
+          "type": "chart",
+          "kind": "column",
+          "title": "Grouped columns",
+          "x": [
+            "Q1",
+            "Q2",
+            "Q3",
+            "Q4"
+          ],
+          "series": [
+            {
+              "name": "2025",
+              "values": [
+                40,
+                55,
+                48,
+                70
+              ]
+            },
+            {
+              "name": "2026",
+              "values": [
+                52,
+                63,
+                71,
+                90
+              ]
+            }
+          ],
+          "caption": "kind: column with several series."
         }
       ]
     },
@@ -196,6 +587,321 @@
       ]
     },
     {
+      "type": "grid",
+      "id": "details",
+      "eyebrow": "Details",
+      "nav": false,
+      "title": "Properties and status rows",
+      "text": "Example data.",
+      "columns": 2,
+      "sections": [
+        {
+          "type": "properties",
+          "title": "Option A at a glance",
+          "items": [
+            {
+              "label": "Mode",
+              "value": "Light"
+            },
+            {
+              "label": "Accent",
+              "value": "#1f4fff"
+            },
+            {
+              "label": "Status",
+              "value": "Recommended",
+              "tone": "success"
+            },
+            {
+              "label": "Owner",
+              "value": "Design team"
+            },
+            {
+              "label": "Risk",
+              "value": "Low",
+              "tone": "info"
+            },
+            {
+              "label": "Next review",
+              "value": "Dec 20"
+            }
+          ],
+          "columns": 1
+        },
+        {
+          "type": "rows",
+          "title": "Review checklist status",
+          "items": [
+            {
+              "title": "Brand colors",
+              "meta": "Dec 14",
+              "status": {
+                "label": "Done",
+                "tone": "success"
+              }
+            },
+            {
+              "title": "Mobile layout",
+              "meta": "Dec 15",
+              "detail": "Hero wraps at 360 px",
+              "status": {
+                "label": "In review",
+                "tone": "warning"
+              }
+            },
+            {
+              "title": "Pricing table",
+              "meta": "Dec 18",
+              "status": {
+                "label": "Blocked",
+                "tone": "danger"
+              }
+            },
+            {
+              "title": "Legal copy",
+              "meta": "Dec 19",
+              "status": {
+                "label": "Queued",
+                "tone": "info"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "timeline",
+      "id": "timeline",
+      "eyebrow": "Timeline",
+      "nav": false,
+      "title": "Plan and milestones",
+      "text": "Example data. Bars take ISO dates; an item with only a start date becomes a milestone. `today` draws the dashed marker.",
+      "today": "2026-12-16",
+      "items": [
+        {
+          "label": "Discovery",
+          "start": "2026-12-01",
+          "end": "2026-12-12",
+          "tone": "success",
+          "detail": "Interviews"
+        },
+        {
+          "label": "Concept round",
+          "start": "2026-12-08",
+          "end": "2026-12-19",
+          "tone": "accent"
+        },
+        {
+          "label": "Review with team",
+          "start": "2026-12-20",
+          "tone": "warning"
+        },
+        {
+          "label": "Build",
+          "start": "2026-12-22",
+          "end": "2027-01-23",
+          "tone": "accent"
+        },
+        {
+          "label": "Launch",
+          "start": "2027-01-26",
+          "tone": "danger"
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "id": "flow",
+      "eyebrow": "Diagram",
+      "nav": false,
+      "title": "How a change reaches the site",
+      "text": "Example data. Nodes lay out automatically from the edges; `direction` is horizontal or vertical. Node kinds: default, terminal, decision, person, accent.",
+      "direction": "horizontal",
+      "nodes": [
+        {
+          "id": "edit",
+          "label": "Edit content.json",
+          "detail": "Add images to assets/",
+          "kind": "terminal"
+        },
+        {
+          "id": "push",
+          "label": "Push to main",
+          "detail": "git push"
+        },
+        {
+          "id": "ok",
+          "label": "Build passes?",
+          "detail": "python3 build.py",
+          "kind": "decision"
+        },
+        {
+          "id": "fix",
+          "label": "Fix the error",
+          "detail": "Message names the section",
+          "kind": "person"
+        },
+        {
+          "id": "live",
+          "label": "Live on Pages",
+          "detail": "github.io link to share",
+          "kind": "accent"
+        }
+      ],
+      "edges": [
+        {
+          "from": "edit",
+          "to": "push"
+        },
+        {
+          "from": "push",
+          "to": "ok"
+        },
+        {
+          "from": "ok",
+          "to": "live",
+          "label": "yes"
+        },
+        {
+          "from": "ok",
+          "to": "fix",
+          "label": "no"
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "id": "steps",
+      "eyebrow": "Steps",
+      "nav": false,
+      "title": "Numbered steps",
+      "text": "Steps take a title and optional detail.",
+      "items": [
+        {
+          "title": "Create a repo from the template",
+          "detail": "Use **Use this template**, public visibility."
+        },
+        {
+          "title": "Edit content.json",
+          "detail": "Start by deleting the sections you don't need."
+        },
+        {
+          "title": "Add your images to assets/",
+          "detail": "Reference them as `assets/your-file.png`."
+        },
+        {
+          "title": "Push and share the link"
+        }
+      ]
+    },
+    {
+      "type": "grid",
+      "id": "lists",
+      "eyebrow": "Lists",
+      "nav": false,
+      "title": "Bullet, numbered and checklist",
+      "columns": 3,
+      "sections": [
+        {
+          "type": "list",
+          "style": "bullet",
+          "title": "Bullets",
+          "items": [
+            "Hero copy is final",
+            "Prices come from the live site",
+            "Logos are placeholders"
+          ]
+        },
+        {
+          "type": "list",
+          "style": "number",
+          "title": "Numbered",
+          "items": [
+            "Pick a hero",
+            "Pick a line style",
+            "Pick a palette"
+          ]
+        },
+        {
+          "type": "list",
+          "style": "check",
+          "title": "Checklist (clickable)",
+          "items": [
+            {
+              "text": "Brand colors approved",
+              "done": true
+            },
+            {
+              "text": "Mobile layout checked",
+              "done": true
+            },
+            {
+              "text": "Legal copy reviewed",
+              "done": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "proscons",
+      "id": "proscons",
+      "eyebrow": "Pros and cons",
+      "nav": false,
+      "title": "Option C: dark and premium",
+      "pros_heading": "For",
+      "cons_heading": "Against",
+      "pros": [
+        "Feels like a developer product",
+        "Product UI stands out on black",
+        "Fewer competing accent colors"
+      ],
+      "cons": [
+        "Harder to print",
+        "Needs new brand photography",
+        "Lower contrast for long text if rushed"
+      ]
+    },
+    {
+      "type": "code",
+      "id": "code",
+      "eyebrow": "Code",
+      "nav": false,
+      "title": "Code block with copy button",
+      "filename": "content.json",
+      "language": "json",
+      "code": "{\n  \"type\": \"metrics\",\n  \"items\": [\n    { \"label\": \"Open questions\", \"value\": \"6\", \"tone\": \"warning\" }\n  ]\n}",
+      "caption": "Any text works: shell commands, SQL, config, logs."
+    },
+    {
+      "type": "media",
+      "id": "media",
+      "eyebrow": "Media",
+      "nav": false,
+      "title": "Image and video gallery",
+      "text": "One image, or `items` for a gallery. Video files (.mp4, .webm) get playback controls.",
+      "columns": 3,
+      "ratio": "16/10",
+      "items": [
+        {
+          "src": "assets/example/option-a.svg",
+          "alt": "Option A placeholder",
+          "caption": "Option A hero",
+          "href": "assets/example/option-a.svg"
+        },
+        {
+          "src": "assets/example/option-b.svg",
+          "alt": "Option B placeholder",
+          "caption": "Option B hero"
+        },
+        {
+          "src": "assets/example/clip.mp4",
+          "caption": "Example video clip",
+          "type": "video"
+        }
+      ]
+    },
+    {
       "type": "embed",
       "id": "live",
       "eyebrow": "Live HTML",
@@ -205,6 +911,81 @@
       "src": "assets/example/live-demo.html",
       "height": 420,
       "caption": "assets/example/live-demo.html"
+    },
+    {
+      "type": "accordion",
+      "id": "faq",
+      "eyebrow": "FAQ",
+      "nav": "FAQ",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "Can anyone with the link open this?",
+          "a": "Yes. There is no login. Pages carry noindex and `robots.txt` blocks crawlers, but the link is not secret.",
+          "open": true
+        },
+        {
+          "q": "Why must the repo be public?",
+          "a": "GitHub Pages only works on public repositories on the current plan."
+        },
+        {
+          "q": "Can I add my own section type?",
+          "a": [
+            "Add a function to `build.py` and register it in `RENDER`.",
+            "It must return an HTML string."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "links",
+      "id": "links",
+      "eyebrow": "Links",
+      "nav": false,
+      "title": "Link cards",
+      "columns": 3,
+      "items": [
+        {
+          "title": "Design brief (example)",
+          "site": "Notion",
+          "date": "Dec 4, 2026",
+          "href": "https://example.com/brief"
+        },
+        {
+          "title": "Reference site",
+          "site": "example.com",
+          "note": "Hairline rules and mono labels.",
+          "href": "https://example.com/reference"
+        },
+        {
+          "title": "Analytics export",
+          "site": "Sheets",
+          "date": "Dec 10, 2026",
+          "href": "https://example.com/export"
+        }
+      ]
+    },
+    {
+      "type": "links",
+      "id": "sources",
+      "eyebrow": "Sources",
+      "nav": false,
+      "title": "Sources and footnotes",
+      "style": "list",
+      "items": [
+        {
+          "title": "Vendor pricing page, Northwind (example)",
+          "site": "example.com",
+          "date": "retrieved Dec 14, 2026",
+          "href": "https://example.com/northwind"
+        },
+        {
+          "title": "Uptime report Q3 (example)",
+          "site": "example.com",
+          "date": "retrieved Dec 14, 2026",
+          "href": "https://example.com/uptime"
+        }
+      ]
     },
     {
       "type": "text",
